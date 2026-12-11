@@ -10,7 +10,7 @@ LLM_MODEL=nvidia/nemotron-3.5-super-vl:free
 # (Meta la llama MODEL_API_KEY; acá va en LLM_API_KEY). Para usarla, comentá las 3 líneas de arriba.
 # LLM_API_KEY=...
 # LLM_BASE_URL=https://api.meta.ai/v1
-# LLM_MODEL=muse-ember-1.0   (no usar los «-contributor»: Meta entrena con esos datos)
+# LLM_MODEL=muse-ember-1.1   (no usar los «-contributor»: Meta entrena con esos datos)
 # Muse Wonder: relee las partituras en clave de fa, el botón «Releer con Wonder» y revisa las hojas de poses de los
 # personajes. Con Meta es muse-wonder-1.0 por defecto; con otro proveedor, el mismo LLM_MODEL (sin relectura).
 # LLM_VISION_MODEL=muse-wonder-1.0

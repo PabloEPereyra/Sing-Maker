@@ -481,7 +481,7 @@
 						<div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
 							<span
 								>{t('score.readBy', {
-									// El nombre sale del modelo que leyó (muse-ember-1.0 → Ember), no de un nombre fijo
+									// El nombre sale del modelo que leyó (muse-ember-1.1 → Ember), no de un nombre fijo
 									engine:
 										result.engine === 'wonder'
 											? 'Wonder'

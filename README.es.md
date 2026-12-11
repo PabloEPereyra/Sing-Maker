@@ -69,7 +69,7 @@ que se suma a la lista del compás elegido.
 
 | Modelo                    | Para qué                                                                                                                                                                                           |
 | ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Muse Ember 1.0**        | Compone los ejercicios y los patrones de batería (JSON validado), lee partituras y dibujos, da la recomendación al terminar un ejercicio e interpreta los pedidos de personajes, objetos y fondos. |
+| **Muse Ember 1.1**        | Compone los ejercicios y los patrones de batería (JSON validado), lee partituras y dibujos, da la recomendación al terminar un ejercicio e interpreta los pedidos de personajes, objetos y fondos. |
 | **Muse Wonder**           | Relee las partituras en clave de fa (a pedido también cualquier otra imagen) y **revisa cada hoja de poses** que dibuja Muse Image antes de usarla.                                                |
 | **Muse Image**            | Dibuja los personajes y sus hojas de poses, los objetos y los fondos.                                                                                                                              |
 | **SAM 3.1**               | Recorta cada pose y los objetos de las fotos.                                                                                                                                                      |
@@ -126,7 +126,7 @@ o como variables del proyecto en Cloudflare:
 | ---------------------- | ---------------------------------------------------------------------------------- |
 | `LLM_API_KEY`          | clave de la Meta Model API                                                         |
 | `LLM_BASE_URL`         | `https://api.meta.ai/v1`                                                           |
-| `LLM_MODEL`            | `muse-ember-1.0`                                                       |
+| `LLM_MODEL`            | `muse-ember-1.1`                                                       |
 | `LLM_VISION_MODEL`     | `muse-wonder-1.0` (por defecto con Meta): clave de fa, «Releer», revisión de poses |
 | `LLM_IMAGE_MODEL`      | `muse-image-1.0` (por defecto)                                                     |
 | `LLM_SEGMENT_MODEL`    | `sam-3.1` (por defecto)                                                            |

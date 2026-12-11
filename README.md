@@ -68,7 +68,7 @@ grid per instrument) that is added to the list for the chosen time signature.
 
 | Model                     | What for                                                                                                                                                                                                |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Muse Ember 1.0**        | Composes the exercises and drum patterns (validated JSON), reads sheet music and drawings, gives the recommendation after an exercise, and interprets requests for characters, objects and backgrounds. |
+| **Muse Ember 1.1**        | Composes the exercises and drum patterns (validated JSON), reads sheet music and drawings, gives the recommendation after an exercise, and interprets requests for characters, objects and backgrounds. |
 | **Muse Wonder**           | Re-reads bass-clef sheet music (on request, any other image too) and **reviews every pose sheet** that Muse Image draws before it is used.                                                              |
 | **Muse Image**            | Draws the characters and their pose sheets, the objects and the backgrounds.                                                                                                                            |
 | **SAM 3.1**               | Cuts out each pose and the objects from the photos.                                                                                                                                                     |
@@ -124,7 +124,7 @@ project variables in Cloudflare:
 | ---------------------- | ------------------------------------------------------------------------------ |
 | `LLM_API_KEY`          | Meta Model API key                                                             |
 | `LLM_BASE_URL`         | `https://api.meta.ai/v1`                                                       |
-| `LLM_MODEL`            | `muse-ember-1.0`                                                   |
+| `LLM_MODEL`            | `muse-ember-1.1`                                                   |
 | `LLM_VISION_MODEL`     | `muse-wonder-1.0` (default with Meta): bass clef, "Re-read", pose-sheet review |
 | `LLM_IMAGE_MODEL`      | `muse-image-1.0` (default)                                                     |
 | `LLM_SEGMENT_MODEL`    | `sam-3.1` (default)                                                            |
