@@ -9,6 +9,7 @@
 	import { characterApi } from '$lib/ai/characterClient';
 	import ClarifyChat from './ClarifyChat.svelte';
 	import { GenerateRequestError } from '$lib/ai/client';
+	import { track } from '$lib/stats.svelte';
 	import { addScene, assets, MAX_SCENES } from '$lib/character/assets.svelte';
 	import { blobToRaster, rasterToJpegUrl } from '$lib/character/create';
 	import {
@@ -85,6 +86,7 @@
 			thread = [];
 			name = brief.name;
 			const dataUrl = await characterApi.scene(brief.visual, style, movement);
+			track('ai_created', 'scene');
 			const blob = await (await fetch(dataUrl)).blob();
 			if (disposed) return;
 			if (movement === 'walk') {

@@ -5,6 +5,7 @@
 	import type { PitchDetector } from '$lib/audio/pitch';
 	import { age, ageStatus, changeAge } from '$lib/age.svelte';
 	import { settings } from '$lib/settings.svelte';
+	import { setStats, stats } from '$lib/stats.svelte';
 	import { DIFFICULTIES } from '$lib/game/difficulty';
 	import { t } from '$lib/i18n';
 	import { markSeen } from '$lib/tips.svelte';
@@ -151,6 +152,18 @@
 						/>
 						<span class="flex-1">{t('sfx.label')}</span>
 						<span class="menu-switch" data-on={settings.sfx}><span></span></span>
+					</button>
+
+					<!-- Estadísticas de uso anónimas (ver stats.svelte.ts) -->
+					<button
+						class="menu-row"
+						role="switch"
+						aria-checked={stats.on}
+						onclick={() => setStats(!stats.on)}
+					>
+						<Icon name="gauge" class="h-5 w-5 shrink-0 text-accent" />
+						<span class="flex-1">{t('stats.label')}</span>
+						<span class="menu-switch" data-on={stats.on}><span></span></span>
 					</button>
 
 					<!-- Edad para la IA (términos de Meta): se cambia acá; pasar a «18 o más» muestra el aviso con los términos -->

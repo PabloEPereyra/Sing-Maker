@@ -19,8 +19,8 @@ export const OWNER_COUNTRY: Record<Lang, string> = {
 };
 export const CONTACT_EMAIL = 'hola@vocal.quest';
 export const UPDATED: Record<Lang, string> = {
-	es: '24 de noviembre de 2026',
-	en: 'November 24, 2026'
+	es: '22 de diciembre de 2026',
+	en: 'December 22, 2026'
 };
 
 export interface LegalSection {
@@ -208,7 +208,7 @@ export function privacyDoc(lang: Lang): LegalDoc {
 				{
 					title: '1. What stays on your device',
 					body: [
-						'Your progress, settings, the exercises, characters and backgrounds you create, and your history are saved in your browser (local storage). They are not sent to our servers. Clearing the site data deletes them.',
+						'Your progress, settings, the exercises, characters and backgrounds you create, and your history are saved in your browser (local storage). They are not sent to our servers, except for the usage statistics described in section 2. Clearing the site data deletes them.',
 						'The microphone is used to follow your voice while you sing. That analysis happens on your device and the audio is not sent anywhere, except for dictation (see section 3).'
 					]
 				},
@@ -220,7 +220,9 @@ export function privacyDoc(lang: Lang): LegalDoc {
 						'• If you create an account: your email, your credit balance, the history of credit movements (free credits, purchases, uses and refunds) and your open sessions. We do not use passwords: you sign in with a link sent to your email.',
 						'• When an account receives the free credits: a hash of your email without aliases and a hash of your network (IP address), with the date, so that the free credits are given once per person and a limited number of times per network. We do not store the IP address itself.',
 						'• Sign-in links are stored only as a hash, expire and can be used once.',
-						'We use them to count the free allowance, give the free credits, charge credits, let you sign in and keep your balance on any device.'
+						'• Usage statistics: a random identifier used only for this (it is not linked to your account or to your email), with the date of some actions: opening the site, turning on the microphone, finishing an exercise, creating something with AI (only its type), creating an account, viewing prices and starting or completing a purchase. With them we store the language, whether the device has a touch screen, and the site or campaign you came from. We do not store your IP address, what you write or your voice.',
+						'You can turn these statistics off in the profile menu (“Anonymous usage statistics”), which also deletes the identifier from your browser. They are not collected if your browser sends the Global Privacy Control signal or if you told us you are under 18.',
+						'We use the statistics to understand which parts of the game work and improve them. We use the rest to count the free allowance, give the free credits, charge credits, let you sign in and keep your balance on any device.'
 					]
 				},
 				{
@@ -240,12 +242,12 @@ export function privacyDoc(lang: Lang): LegalDoc {
 				{
 					title: '5. Providers',
 					body: [
-						'• Cloudflare: hosts the site and the database.',
+						'• Cloudflare: hosts the site and the database, and measures visits and loading speed with Cloudflare Web Analytics, which does not use cookies.',
 						'• Meta (Model API): AI features.',
 						'• Resend: sends the sign-in emails.',
 						'• Dodo Payments: processes payments.',
 						'• Google Fonts and Bunny CDN: serve the fonts and the piano and drum sounds; like any web server, they receive your IP address.',
-						'Some of these providers process data in the United States or other countries. We do not sell your data, we do not show ads and we do not use analytics or advertising trackers.'
+						'Some of these providers process data in the United States or other countries. We do not sell your data, we do not show ads and we do not use advertising trackers.'
 					]
 				},
 				{
@@ -257,7 +259,7 @@ export function privacyDoc(lang: Lang): LegalDoc {
 				{
 					title: '7. How long we keep the data',
 					body: [
-						'Account data is kept while the account exists. The anonymous allowance counters are kept while the service runs. When you delete your account we delete your email and sessions; we may keep the purchase records that accounting or tax law requires.'
+						'Account data is kept while the account exists. The anonymous allowance counters are kept while the service runs. Usage statistics are deleted after 13 months. When you delete your account we delete your email and sessions; we may keep the purchase records that accounting or tax law requires.'
 					]
 				},
 				{
@@ -287,7 +289,7 @@ export function privacyDoc(lang: Lang): LegalDoc {
 			{
 				title: '1. Lo que queda en tu dispositivo',
 				body: [
-					'Tu progreso, la configuración, los ejercicios, personajes y fondos que creas y tu historial se guardan en tu navegador (almacenamiento local). No se envían a nuestros servidores. Si borras los datos del sitio, se pierden.',
+					'Tu progreso, la configuración, los ejercicios, personajes y fondos que creas y tu historial se guardan en tu navegador (almacenamiento local). No se envían a nuestros servidores, salvo las estadísticas de uso que se describen en el punto 2. Si borras los datos del sitio, se pierden.',
 					'El micrófono se usa para seguir tu voz mientras cantas. Ese análisis se hace en tu dispositivo y el audio no se envía a ningún lado, salvo en el dictado (ver el punto 3).'
 				]
 			},
@@ -299,7 +301,9 @@ export function privacyDoc(lang: Lang): LegalDoc {
 					'• Si creas una cuenta: tu email, tu saldo de créditos, el historial de movimientos de créditos (regalos, compras, usos y reembolsos) y tus sesiones abiertas. No usamos contraseñas: entras con un enlace que te llega por email.',
 					'• Cuando una cuenta recibe los créditos de regalo: un hash de tu email sin alias y un hash de tu red (dirección IP), con la fecha, para dar el regalo una vez por persona y una cantidad limitada de veces por red. No guardamos la dirección IP.',
 					'• Los enlaces para entrar se guardan solo como un hash, vencen y se usan una sola vez.',
-					'Los usamos para contar el cupo gratis, dar los créditos de regalo, cobrar los créditos, dejarte entrar y mantener tu saldo en cualquier dispositivo.'
+					'• Estadísticas de uso: un identificador al azar que solo sirve para esto (no está unido a tu cuenta ni a tu email), con la fecha de algunas acciones: abrir el sitio, activar el micrófono, terminar un ejercicio, crear algo con IA (solo de qué tipo), crear una cuenta, ver los precios y empezar o terminar una compra. Junto a eso guardamos el idioma, si el dispositivo tiene pantalla táctil y el sitio o la campaña desde donde llegaste. No guardamos tu dirección IP, lo que escribes ni tu voz.',
+					'Puedes apagar estas estadísticas en el menú de perfil («Estadísticas de uso anónimas»); al hacerlo también se borra el identificador de tu navegador. No se recogen si tu navegador envía la señal Global Privacy Control o si nos dijiste que eres menor de 18.',
+					'Usamos las estadísticas para entender qué partes del juego funcionan y mejorarlas. El resto lo usamos para contar el cupo gratis, dar los créditos de regalo, cobrar los créditos, dejarte entrar y mantener tu saldo en cualquier dispositivo.'
 				]
 			},
 			{
@@ -319,12 +323,12 @@ export function privacyDoc(lang: Lang): LegalDoc {
 			{
 				title: '5. Proveedores',
 				body: [
-					'• Cloudflare: aloja el sitio y la base de datos.',
+					'• Cloudflare: aloja el sitio y la base de datos, y mide las visitas y la velocidad de carga con Cloudflare Web Analytics, que no usa cookies.',
 					'• Meta (Model API): funciones con IA.',
 					'• Resend: envía los emails para entrar.',
 					'• Dodo Payments: procesa los pagos.',
 					'• Google Fonts y Bunny CDN: sirven las tipografías y los sonidos de piano y batería; como cualquier servidor web, reciben tu dirección IP.',
-					'Algunos de estos proveedores tratan datos en Estados Unidos o en otros países. No vendemos tus datos, no mostramos publicidad y no usamos herramientas de analítica ni de seguimiento publicitario.'
+					'Algunos de estos proveedores tratan datos en Estados Unidos o en otros países. No vendemos tus datos, no mostramos publicidad y no usamos herramientas de seguimiento publicitario.'
 				]
 			},
 			{
@@ -336,7 +340,7 @@ export function privacyDoc(lang: Lang): LegalDoc {
 			{
 				title: '7. Cuánto tiempo guardamos los datos',
 				body: [
-					'Los datos de la cuenta se guardan mientras la cuenta exista. Los contadores anónimos del cupo se guardan mientras el servicio funcione. Si borras tu cuenta, borramos tu email y tus sesiones; podemos conservar los registros de compras que exija la ley contable o impositiva.'
+					'Los datos de la cuenta se guardan mientras la cuenta exista. Los contadores anónimos del cupo se guardan mientras el servicio funcione. Las estadísticas de uso se borran a los 13 meses. Si borras tu cuenta, borramos tu email y tus sesiones; podemos conservar los registros de compras que exija la ley contable o impositiva.'
 				]
 			},
 			{

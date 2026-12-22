@@ -56,6 +56,7 @@
 	import { loadAccess } from '$lib/access.svelte';
 	import { accountNotice, completeLoginFromUrl } from '$lib/account.svelte';
 	import { loadHistory, recordAttempt } from '$lib/practice/history.svelte';
+	import { track } from '$lib/stats.svelte';
 	import { loadTips, markAllSeen, markSeen, nextTip, recordDone } from '$lib/tips.svelte';
 	import { t } from '$lib/i18n';
 
@@ -364,6 +365,7 @@
 			if (!detector?.active) {
 				detector = new PitchDetector(getContext());
 				await detector.start();
+				track('mic_ok');
 				forceCalibration = true;
 			}
 		} catch {
@@ -735,7 +737,9 @@
 					onTryHarder={tryHarder}
 					onFinish={(pct) => {
 						// Solo cuenta lo cantado de verdad: ni la demostración ni la prueba de nivel
-						if (!demo && !placement) recordAttempt(exercise.id, pct);
+						if (demo || placement) return;
+						recordAttempt(exercise.id, pct);
+						track('exercise_done');
 					}}
 					onRange={() => {
 						markSeen('range');

@@ -3,6 +3,7 @@
 import { identityHeaders } from './access.svelte';
 import { t } from './i18n';
 import { settings } from './settings.svelte';
+import { track } from './stats.svelte';
 import { refreshWallet } from './wallet.svelte';
 
 /** Aviso corto arriba de la pantalla (al entrar desde el enlace del email). */
@@ -45,6 +46,7 @@ export async function buyPack(productId: string): Promise<string> {
 	try {
 		const { res, data } = await post('/api/checkout', { productId });
 		if (res.ok && typeof data.url === 'string') {
+			track('checkout_start');
 			location.href = data.url;
 			return '';
 		}
@@ -73,6 +75,7 @@ export async function completeLoginFromUrl(): Promise<void> {
 		const failed = !!status && status !== 'succeeded';
 		accountNotice.text = t(failed ? 'account.paymentFailed' : 'account.thanks');
 		accountNotice.error = failed;
+		if (status === 'succeeded') track('purchase_return');
 		return;
 	}
 	try {
@@ -83,6 +86,7 @@ export async function completeLoginFromUrl(): Promise<void> {
 			// El regalo de bienvenida: se dio ahora, ya se había dado, o no corresponde (email descartable o
 			// demasiadas cuentas desde la misma red).
 			const welcome = data.welcome;
+			if (welcome === 'granted') track('signup');
 			accountNotice.text =
 				welcome === 'granted'
 					? t('account.welcomeGift', { email, n: account?.credits ?? 0 })

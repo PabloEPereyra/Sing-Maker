@@ -13,6 +13,7 @@
 		"test": "vitest run",
 		"sprites": "node scripts/process-sprites.mjs",
 		"validate": "npm run check && npm run lint && npm run test && npm run build",
+		"stats": "node scripts/stats.mjs",
 		"logo": "node scripts/process-logo.mjs"
 	},
 	"dependencies": {

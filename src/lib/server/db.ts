@@ -9,6 +9,7 @@
 //   character_jobs creaciones y retoques de precio fijo (ver jobs.ts); sus pedidos se cuentan en usage como «job:<id>»
 //   payment_reversals  por compra, cuántos créditos hay que quitar por reembolsos o disputas y cuántos se quitaron
 //   welcome_grants cuándo se dio el regalo de bienvenida y desde qué red (hash de la IP), para el tope por IP
+//   events         estadísticas de uso anónimas (ver events.ts); event_days cuenta los de cada día, para el tope
 
 /** Resultado de una consulta ya con sus parámetros. */
 export interface D1Bound {
@@ -40,7 +41,10 @@ const SCHEMA = [
 	'CREATE INDEX IF NOT EXISTS character_jobs_user ON character_jobs (user_id, created_at)',
 	'CREATE TABLE IF NOT EXISTS payment_reversals (payment_id TEXT PRIMARY KEY, user_id TEXT NOT NULL, due INTEGER NOT NULL DEFAULT 0, taken INTEGER NOT NULL DEFAULT 0, op TEXT NOT NULL)',
 	'CREATE TABLE IF NOT EXISTS welcome_grants (ip_hash TEXT NOT NULL, created_at INTEGER NOT NULL)',
-	'CREATE INDEX IF NOT EXISTS welcome_grants_ip ON welcome_grants (ip_hash, created_at)'
+	'CREATE INDEX IF NOT EXISTS welcome_grants_ip ON welcome_grants (ip_hash, created_at)',
+	"CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, at INTEGER NOT NULL, day TEXT NOT NULL, visitor TEXT NOT NULL, name TEXT NOT NULL, detail TEXT NOT NULL DEFAULT '', lang TEXT NOT NULL DEFAULT '', device TEXT NOT NULL DEFAULT '', source TEXT NOT NULL DEFAULT '', medium TEXT NOT NULL DEFAULT '', campaign TEXT NOT NULL DEFAULT '', referrer TEXT NOT NULL DEFAULT '')",
+	'CREATE INDEX IF NOT EXISTS events_visitor ON events (visitor, day)',
+	'CREATE TABLE IF NOT EXISTS event_days (day TEXT PRIMARY KEY, n INTEGER NOT NULL)'
 ];
 
 const ready = new WeakMap<D1Like, Promise<unknown>>();

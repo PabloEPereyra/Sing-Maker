@@ -2,6 +2,7 @@
 // incluidas y, si falla o se cancela, el servidor devuelve lo que corresponda.
 import { characterApi } from '$lib/ai/characterClient';
 import type { JobKind } from '$lib/pricing';
+import { track } from '$lib/stats.svelte';
 
 export interface JobRun {
 	kind: JobKind;
@@ -30,6 +31,7 @@ export async function withJob<T>(
 		if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError');
 		const result = await work(job ?? undefined);
 		await settle(signal?.aborted ? 'cancelled' : 'done');
+		if (!signal?.aborted) track('ai_created', kind);
 		return result;
 	} catch (e) {
 		await settle(signal?.aborted ? 'cancelled' : 'failed');

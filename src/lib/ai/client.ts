@@ -1,4 +1,5 @@
 // Cliente del navegador para /api/generate (la clave del modelo nunca pasa por acá).
+import { track } from '../stats.svelte';
 import type { DrumResult } from './drums';
 import { postJson } from './http';
 import type { GeneratedExercise, VoiceRange } from './exercise';
@@ -67,6 +68,8 @@ export async function requestExercise(
 	});
 	if (!res.ok)
 		throw new GenerateRequestError(data.error ?? `HTTP ${res.status}`, data.details ?? []);
+	// Si solo hizo una pregunta, todavía no creó nada.
+	if (!data.ask) track('ai_created', 'exercise');
 	return data as GeneratedResponse;
 }
 
@@ -87,5 +90,6 @@ export async function requestDrumPattern(
 	const { res, data } = await postJson<DrumResult>('/api/drums', { prompt, meter, lang });
 	if (!res.ok)
 		throw new GenerateRequestError(data.error ?? `HTTP ${res.status}`, data.details ?? []);
+	track('ai_created', 'drums');
 	return data as DrumResult;
 }
